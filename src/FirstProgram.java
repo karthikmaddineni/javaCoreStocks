@@ -15,10 +15,10 @@ import org.w3c.dom.ls.LSOutput;public class FirstProgram {
         boolean h = true;
         int first = 10;
         int second = 20;
-        System.out.println(checkValue(first, second));
-        System.out.println("multi value is " + multi(20, 30, 40));
-        System.out.println("div value is " + div(20, 100));
-        System.out.println("sub value is " + sub(20, 100));
+//        System.out.println(checkValue(first, second));
+//        System.out.println("multi value is " + multi(20, 30, 40));
+//        System.out.println("div value is " + div(20, 100));
+//        System.out.println("sub value is " + sub(20, 100));
 //creating an object
         Stock firstStock = new Stock();
         firstStock.setTickerSymbol("AAPL");
@@ -26,16 +26,33 @@ import org.w3c.dom.ls.LSOutput;public class FirstProgram {
         firstStock.setCurrentRatio(34.00);
         firstStock.setSectorId(37);
         firstStock.setSubsectorId(260);
-        System.out.println("First Stock ticker is " + firstStock.getTickerSymbol());
-        System.out.println("First Stock Object is " + firstStock);
+//      System.out.println("First Stock ticker is " + firstStock.getTickerSymbol());
+//      System.out.println("First Stock Object is " + firstStock);
 
-
+        Stock sampleStock = new Stock("3MCARE",456789,65.8,35,376);
+        //pass by reference
+        editMyStock(sampleStock);
+        int one =20;
+        int two =30;
+        editMyInts(one,two);
+        System.out.println(one);
         Stock secondStock = createStockObject();
         //write another method which takes all required inputs to create stock object
-        Stock teslaStock = createNewStockObject("TSLA", 400000, 4.5, 34, 340);
-        Stock metaStock = createNewStockObject("META", 450000, 4.0, 35, 330);
-        Stock nvdaStock = createNewStockObject("NVDA", 4503030, 4.9, 27, 344);
+//        Stock teslaStock = createNewStockObject("TSLA", 400000, 4.5, 34, 340);
+//        Stock metaStock = createNewStockObject("META", 450000, 4.0, 35, 330);
+//        Stock nvdaStock = createNewStockObject("NVDA", 4503030, 4.9, 27, 344);
     }
+
+    private static void editMyInts(int one, int two) {
+        one = 21;
+        two = 31;
+    }
+
+    //pass by reference
+    private static void editMyStock(Stock sampleStock) {
+        sampleStock.setTickerSymbol("CNGT");
+    }
+
     private static Stock createNewStockObject(String ts,long mc,double cr,int si,int ssi) {
         return new Stock(ts,mc,cr,si,ssi);
 

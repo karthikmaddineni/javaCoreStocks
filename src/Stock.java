@@ -5,6 +5,20 @@ public class Stock {
     private int sectorId;
     private int subsectorId;
 
+    public static String getCountry() {
+        return country;
+    }
+
+    public static void setCountry(String country) {
+        Stock.country = country;
+    }
+
+    public Stock(String tickerSymbol) {
+        this.tickerSymbol = tickerSymbol;
+    }
+
+    public static String country;
+
     public Stock() {
     }
 
@@ -56,10 +70,18 @@ public class Stock {
     public String toString() {
         return "Stock{" +
                 "tickerSymbol='" + tickerSymbol + '\'' +
-                ", marketCap=" + marketCap +
-                ", currentRatio=" + currentRatio +
-                ", sectorId=" + sectorId +
-                ", subsectorId=" + subsectorId +
+                ", country=" + country +
                 '}';
+    }
+    public static void printData(){
+        System.out.println(country);
+        System.out.println();
+        //from static method we can't access non-static method/objects it causes amibiguity
+    }
+    static {
+        System.out.println("From static code block");
+    }
+    static {
+        System.out.println("From Static 2");
     }
 }
