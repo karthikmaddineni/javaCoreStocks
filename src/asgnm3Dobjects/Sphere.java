@@ -22,5 +22,13 @@ public class Sphere implements ThreeDShapes{
     @Override
     public BigDecimal calculatePerimeter() {
         return null;
+
+    }
+
+    @Override
+    public String toString() {
+        return "Sphere{" +
+                "radius=" + radius +
+                '}';
     }
 }

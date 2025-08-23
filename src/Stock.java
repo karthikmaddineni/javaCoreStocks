@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class Stock {
     private String tickerSymbol;
     private long marketCap;
@@ -81,7 +83,20 @@ public class Stock {
     static {
         System.out.println("From static code block");
     }
+
     static {
         System.out.println("From Static 2");
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Stock stock = (Stock) o;
+        return Objects.equals(tickerSymbol, stock.tickerSymbol);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(tickerSymbol);
     }
 }

@@ -23,4 +23,11 @@ public class CheckingsAccount extends Accounts {
         setAccountBalance(getAccountBalance().subtract(deduct).add(temp));
         return getAccountBalance();
     }
+
+    @Override
+    public String toString() {
+        return "CheckingsAccount{}"+
+                "AccNum : "+getAccountNumber()+"\n"
+                +"AccBal : "+getAccountBalance();
+    }
 }

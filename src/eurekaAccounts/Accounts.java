@@ -3,7 +3,6 @@ import java.math.BigDecimal;
 public abstract class Accounts {
     private String accountNumber;
     private BigDecimal accountBalance;
-
     public Accounts(String accountNumber,BigDecimal accountBalance) {
         this.accountNumber = accountNumber;
         this.accountBalance = accountBalance;
@@ -31,5 +30,14 @@ public abstract class Accounts {
         setAccountBalance(accountBalance.add(credit));
         return accountBalance;
     }
+
+    @Override
+    public String toString() {
+        return "Accounts{" +
+                "accountNumber='" + accountNumber + '\'' +
+                ", accountBalance=" + accountBalance +
+                '}';
+    }
+
     public abstract void printAccountDetails();//this is abstrsct method so we dont need body to write
 }
