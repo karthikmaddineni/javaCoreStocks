@@ -10,7 +10,5 @@ public class StaticPlayGround {
         Stock mhinStock = new Stock("MHIN");
         System.out.println(mhinStock.toString());
         Stock.printData();
-
-
     }
 }
