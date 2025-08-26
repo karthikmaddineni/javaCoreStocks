@@ -1,29 +1,31 @@
 import java.util.Objects;
-
+//below is class declaration
 public class Stock {
+    //below are variabe declarations, using private will add more saftey to variables
     private String tickerSymbol;
     private long marketCap;
     private double currentRatio;
     private int sectorId;
     private int subsectorId;
-
+    public static String country;
+    //by making a varible static, it means every object of that class will have the same value of that variable eg: country = USA
+    //then every stock will have that country= USA only,....
+    //getter for country
     public static String getCountry() {
         return country;
     }
-
+    //setter for country
     public static void setCountry(String country) {
         Stock.country = country;
     }
-
+    //this is the constructor for Stock with only one param=tick_symbol
     public Stock(String tickerSymbol) {
         this.tickerSymbol = tickerSymbol;
     }
-
-    public static String country;
-
+    //one more constr. with no-params
     public Stock() {
     }
-
+    //one more constr. with all params
     public Stock(String tickerSymbol, long marketCap, double currentRatio, int sectorId, int subsectorId) {
         this.tickerSymbol = tickerSymbol;
         this.marketCap = marketCap;
@@ -31,8 +33,7 @@ public class Stock {
         this.sectorId = sectorId;
         this.subsectorId = subsectorId;
     }
-
-
+    //getters and setters for remaining non-static variables
     public String getTickerSymbol() {
         return tickerSymbol;
     }
@@ -67,7 +68,7 @@ public class Stock {
     public void setSubsectorId(int subsectorId) {
         this.subsectorId = subsectorId;
     }
-
+    //overriding toString() method to print Stock values if not it referces to referenec to that object calling not the actual object
     @Override
     public String toString() {
         return "Stock{" +
@@ -83,18 +84,15 @@ public class Stock {
     static {
         System.out.println("From static code block");
     }
-
     static {
         System.out.println("From Static 2");
     }
-
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Stock stock = (Stock) o;
         return Objects.equals(tickerSymbol, stock.tickerSymbol);
     }
-
     @Override
     public int hashCode() {
         return Objects.hashCode(tickerSymbol);

@@ -24,10 +24,12 @@ public class CheckingsAccount extends Accounts {
         return getAccountBalance();
     }
 
+
+
     @Override
     public String toString() {
         return "CheckingsAccount{}"+
-                "AccNum : "+getAccountNumber()+"\n"
-                +"AccBal : "+getAccountBalance();
+                "AccNum : "+getAccountNumber()+'\''
+                +"AccBal : "+getAccountBalance()+"\n";
     }
 }

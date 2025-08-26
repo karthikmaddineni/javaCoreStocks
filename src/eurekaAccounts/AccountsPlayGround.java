@@ -1,6 +1,7 @@
 package eurekaAccounts;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 
 public class AccountsPlayGround {
     public static void main(String args[]){
@@ -61,6 +62,24 @@ public class AccountsPlayGround {
         for(Accounts curentAcc:accountArray){
             boolean accTest = curentAcc instanceof SavingsAccount savingsAccount;
             System.out.println("is it an savingsacc : "+accTest);
+            total_bal =total_bal.add(curentAcc.getAccountBalance());
+        }
+        return total_bal;
+    }
+    public static BigDecimal calculateTotalBal(ArrayList<? extends Accounts> accountsList){
+        BigDecimal total_bal=BigDecimal.ZERO;
+        for(Accounts curentAcc:accountsList){
+            boolean accTest = curentAcc instanceof SavingsAccount savingsAccount;
+//            System.out.println("is it an savingsacc : "+accTest);
+            total_bal =total_bal.add(curentAcc.getAccountBalance());
+        }
+        return total_bal;
+    }
+    public static BigDecimal calculateTotalBal01(ArrayList<? extends Accounts> accountsList){
+        BigDecimal total_bal=BigDecimal.ZERO;
+        for(Accounts curentAcc:accountsList){
+            boolean accTest = curentAcc instanceof SavingsAccount savingsAccount;
+//            System.out.println("is it an savingsacc : "+accTest);
             total_bal =total_bal.add(curentAcc.getAccountBalance());
         }
         return total_bal;

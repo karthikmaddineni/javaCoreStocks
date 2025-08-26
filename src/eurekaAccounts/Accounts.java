@@ -3,10 +3,12 @@ import java.math.BigDecimal;
 public abstract class Accounts {
     private String accountNumber;
     private BigDecimal accountBalance;
+
     public Accounts(String accountNumber,BigDecimal accountBalance) {
         this.accountNumber = accountNumber;
         this.accountBalance = accountBalance;
     }
+
 
     public String getAccountNumber() {
         return accountNumber;
@@ -35,7 +37,7 @@ public abstract class Accounts {
     public String toString() {
         return "Accounts{" +
                 "accountNumber='" + accountNumber + '\'' +
-                ", accountBalance=" + accountBalance +
+                ", accountBalance=" + accountBalance +"\n"+
                 '}';
     }
 
