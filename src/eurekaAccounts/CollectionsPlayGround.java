@@ -7,6 +7,7 @@ import java.util.Collections;
 
 public class CollectionsPlayGround {
     public static void main(String[] args) {
+        //below is the creating an arraylist with String type
         ArrayList<String> tickerList = new ArrayList<>();
         tickerList.add("MSFT");
         tickerList.add("TSLA");

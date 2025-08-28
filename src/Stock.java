@@ -69,13 +69,25 @@ public class Stock {
         this.subsectorId = subsectorId;
     }
     //overriding toString() method to print Stock values if not it referces to referenec to that object calling not the actual object
+//    @Override
+//    public String toString() {
+//        return "Stock{" +
+//                "tickerSymbol='" + tickerSymbol + '\'' +
+//                ", country=" + country +
+//                '}';
+//    }
+
     @Override
     public String toString() {
         return "Stock{" +
                 "tickerSymbol='" + tickerSymbol + '\'' +
-                ", country=" + country +
-                '}';
+                ", marketCap=" + marketCap +
+                ", currentRatio=" + currentRatio +
+                ", sectorId=" + sectorId +
+                ", subsectorId=" + subsectorId +
+                '}'+'\n';
     }
+
     public static void printData(){
         System.out.println(country);
         System.out.println();

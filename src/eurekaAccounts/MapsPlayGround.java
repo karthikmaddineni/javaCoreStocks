@@ -15,6 +15,7 @@ public class MapsPlayGround {
         mapStocks.put("Eureka","*******");
         System.out.println("The Map has : "+mapStocks);
         System.out.println(mapStocks.get("TSLA"));
+        //the below is the map entry of the HashMap
         Map.Entry<String,String> testMapEntry = Map.entry("3MCARE","Karthik");
         System.out.println(testMapEntry);
         mapStocks.put("INFY","Maddineni");
