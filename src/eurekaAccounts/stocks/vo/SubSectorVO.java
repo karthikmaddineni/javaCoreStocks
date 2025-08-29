@@ -8,6 +8,12 @@ public class SubSectorVO {
     public SubSectorVO() {
     }
 
+    public SubSectorVO(int subSectorId, int sectorId, String subSectorName) {
+        this.subSectorId = subSectorId;
+        this.sectorId = sectorId;
+        this.subSectorName = subSectorName;
+    }
+
     @Override
     public String toString() {
         return "SubSectorVO{" +

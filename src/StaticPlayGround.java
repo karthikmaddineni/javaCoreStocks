@@ -1,3 +1,5 @@
+import eurekaAccounts.stocks.vo.Stock;
+
 public class StaticPlayGround {
     public static void main(String[] args){
         Stock tslaStock = new Stock("TSLA");

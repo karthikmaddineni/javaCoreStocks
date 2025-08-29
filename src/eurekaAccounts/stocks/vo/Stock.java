@@ -1,3 +1,5 @@
+package eurekaAccounts.stocks.vo;
+
 import java.util.Objects;
 //below is class declaration
 public class Stock {
@@ -18,7 +20,7 @@ public class Stock {
     public static void setCountry(String country) {
         Stock.country = country;
     }
-    //this is the constructor for Stock with only one param=tick_symbol
+    //this is the constructor for eurekaAccounts.stocks.vo.Stock with only one param=tick_symbol
     public Stock(String tickerSymbol) {
         this.tickerSymbol = tickerSymbol;
     }
@@ -68,10 +70,10 @@ public class Stock {
     public void setSubsectorId(int subsectorId) {
         this.subsectorId = subsectorId;
     }
-    //overriding toString() method to print Stock values if not it referces to referenec to that object calling not the actual object
+    //overriding toString() method to print eurekaAccounts.stocks.vo.Stock values if not it referces to referenec to that object calling not the actual object
 //    @Override
 //    public String toString() {
-//        return "Stock{" +
+//        return "eurekaAccounts.stocks.vo.Stock{" +
 //                "tickerSymbol='" + tickerSymbol + '\'' +
 //                ", country=" + country +
 //                '}';
@@ -79,7 +81,7 @@ public class Stock {
 
     @Override
     public String toString() {
-        return "Stock{" +
+        return "eurekaAccounts.stocks.vo.Stock{" +
                 "tickerSymbol='" + tickerSymbol + '\'' +
                 ", marketCap=" + marketCap +
                 ", currentRatio=" + currentRatio +

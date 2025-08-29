@@ -1,4 +1,6 @@
-import org.w3c.dom.ls.LSOutput;public class FirstProgram {
+import eurekaAccounts.stocks.vo.Stock;
+
+public class FirstProgram {
     public static void main(String[] args) {
         int a = 56;//Declaring a variable and intializing it
         int b;//Declaring
@@ -26,8 +28,8 @@ import org.w3c.dom.ls.LSOutput;public class FirstProgram {
         firstStock.setCurrentRatio(34.00);
         firstStock.setSectorId(37);
         firstStock.setSubsectorId(260);
-//      System.out.println("First Stock ticker is " + firstStock.getTickerSymbol());
-//      System.out.println("First Stock Object is " + firstStock);
+//      System.out.println("First eurekaAccounts.stocks.vo.Stock ticker is " + firstStock.getTickerSymbol());
+//      System.out.println("First eurekaAccounts.stocks.vo.Stock Object is " + firstStock);
 
         Stock sampleStock = new Stock("3MCARE",456789,65.8,35,376);
         //pass by reference
@@ -38,9 +40,9 @@ import org.w3c.dom.ls.LSOutput;public class FirstProgram {
         System.out.println(one);
         Stock secondStock = createStockObject();
         //write another method which takes all required inputs to create stock object
-//        Stock teslaStock = createNewStockObject("TSLA", 400000, 4.5, 34, 340);
-//        Stock metaStock = createNewStockObject("META", 450000, 4.0, 35, 330);
-//        Stock nvdaStock = createNewStockObject("NVDA", 4503030, 4.9, 27, 344);
+//        eurekaAccounts.stocks.vo.Stock teslaStock = createNewStockObject("TSLA", 400000, 4.5, 34, 340);
+//        eurekaAccounts.stocks.vo.Stock metaStock = createNewStockObject("META", 450000, 4.0, 35, 330);
+//        eurekaAccounts.stocks.vo.Stock nvdaStock = createNewStockObject("NVDA", 4503030, 4.9, 27, 344);
     }
 
     private static void editMyInts(int one, int two) {

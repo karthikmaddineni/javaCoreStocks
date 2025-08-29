@@ -1,3 +1,5 @@
+import eurekaAccounts.stocks.vo.Stock;
+
 import java.math.BigDecimal;
 
 public class ObjectInheritancePlayground {
