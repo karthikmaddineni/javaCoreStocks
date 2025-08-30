@@ -1,8 +1,8 @@
 package eurekaAccounts.stocks.dao;
 
+import eurekaAccounts.stocks.exception.StockException;
 import eurekaAccounts.stocks.vo.SectorVO;
 import eurekaAccounts.stocks.vo.SubSectorVO;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -13,6 +13,7 @@ public class LookupDAO extends BaseDAO {
     public LookupDAO() throws SQLException {
     }
 
+    //getting all the sector details.............................
     public ArrayList<SectorVO> getAllSectorDetails() {
         String sqlQurey = """
                 select
@@ -28,13 +29,16 @@ public class LookupDAO extends BaseDAO {
                 SectorVO sectorVO = new SectorVO(resultSet.getInt("sector_id"), resultSet.getString("sector_name"));
                 allSectors.add(sectorVO);
             }
-        }catch (SQLException e){
-            System.out.println("Failed to execute qurey to get the lookupDAO :"+e);
-            e.printStackTrace();
+        }catch (SQLException e) {
+            throw new StockException("An exception occurred when getting all sector details", e.getCause());
+        }catch (NullPointerException e){
+            throw new StockException("An exception occurred when getting all sector details", e.getCause());
+            //System.out.println("Failed to execute qurey to get the lookupDAO :"+e);
+            //e.printStackTrace();
         }
         return  allSectors;
     }
-
+    //getting all the subsector details....................................
     public ArrayList<SubSectorVO> getAllSubSectorDetails() throws SQLException {
         String sqlQurey = """
                 select
@@ -51,7 +55,7 @@ public class LookupDAO extends BaseDAO {
         }
         return allSubSectors;
     }
-
+    //getting specific ticker symbol, with user input...................................
     public ArrayList<String> getSpecificTickerSymbol(String ticker_symbol) throws SQLException {
         String sqlQurey= """
                 select

@@ -5,7 +5,6 @@ import eurekaAccounts.stocks.dao.StockFundamentalsDAO;
 import eurekaAccounts.stocks.vo.SectorVO;
 import eurekaAccounts.stocks.vo.Stock;
 import eurekaAccounts.stocks.vo.SubSectorVO;
-
 import java.sql.SQLException;
 import java.util.ArrayList;
 
@@ -31,7 +30,6 @@ public class MarketAnyalitcsService {
         ArrayList<Stock> allStockFund = stockFundamentalsDAO.getAllStockFundamentals();
         return allStockFund;
     }
-
 
     public String getSpecificTickerSymbol(String ticker) throws SQLException {
         ArrayList<String> specific_ticker = lookupDAO.getSpecificTickerSymbol(ticker);

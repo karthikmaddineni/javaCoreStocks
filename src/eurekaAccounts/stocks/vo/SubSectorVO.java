@@ -1,6 +1,6 @@
 package eurekaAccounts.stocks.vo;
 
-public class SubSectorVO {
+public class SubSectorVO implements Comparable {
     private int subSectorId;
     private int sectorId;
     private String subSectorName;
@@ -20,7 +20,7 @@ public class SubSectorVO {
                 "subSectorId=" + subSectorId +
                 ", sectorId=" + sectorId +
                 ", subSectorName='" + subSectorName + '\'' +
-                '}';
+                '}'+'\n';
     }
 
     public int getSectorId() {
@@ -45,5 +45,11 @@ public class SubSectorVO {
 
     public void setSubSectorName(String subSectorName) {
         this.subSectorName = subSectorName;
+    }
+
+    @Override
+    public int compareTo(Object o) {
+//        return
+        return 0;
     }
 }

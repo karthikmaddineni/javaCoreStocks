@@ -14,7 +14,7 @@ public class SectorVO {
         return "SectorVO{" +
                 "sectorId=" + sectorId +
                 ", sectorName='" + sectorName + '\'' +
-                '}';
+                '}'+'\n';
     }
 
     public SectorVO() {
