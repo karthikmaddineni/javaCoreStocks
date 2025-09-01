@@ -14,6 +14,25 @@ public class StockPriceHistoryDAO extends BaseDAO{
     public StockPriceHistoryDAO() throws SQLException {
     }
 
+    public static ArrayList<StockPriceHistoryDAO> getSpecificTickerSymbol(String ticker) throws SQLException {
+        String sqlQurey= """
+                select
+                    *
+                    from
+                        endeavour.stocks_price_history sph
+                    where
+                        sph.ticker_symbol = ?
+                    and 
+                        sph.trading_date between ? and ?
+                """;
+        PreparedStatement preparedStatement = connection.prepareStatement(sqlQurey);
+        preparedStatement.setString(1,ticker);
+        LocalDate today=LocalDate.now();
+        //preparedStatement.setDate(2,today);
+
+        return null;
+    }
+
     public ArrayList<StockPriceHistoryDTO> getSpecificPriceHistory(String ticker, LocalDate fromDate, LocalDate toDate) throws SQLException {
         String sqlQurey= """
                 select 

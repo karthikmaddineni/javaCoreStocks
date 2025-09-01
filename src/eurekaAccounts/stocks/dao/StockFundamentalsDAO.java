@@ -12,7 +12,7 @@ public class StockFundamentalsDAO extends BaseDAO{
     public StockFundamentalsDAO() throws SQLException {
     }
 
-    public ArrayList<Stock> getAllStockFundamentals() throws SQLException {
+    public static ArrayList<Stock> getAllStockFundamentals() throws SQLException {
         String sqlQurey = """
                 select
                     *

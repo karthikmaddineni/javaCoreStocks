@@ -3,16 +3,11 @@ import eurekaAccounts.stocks.dao.LookupDAO;
 import eurekaAccounts.stocks.dao.StockFundamentalsDAO;
 import eurekaAccounts.stocks.dao.StockPriceHistoryDAO;
 import eurekaAccounts.stocks.service.MarketAnyalitcsService;
-import eurekaAccounts.stocks.vo.SectorVO;
-import eurekaAccounts.stocks.vo.Stock;
 import eurekaAccounts.stocks.vo.StockPriceHistoryDTO;
-import eurekaAccounts.stocks.vo.SubSectorVO;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.Scanner;
 
 public class StockAnalytics {
     public static void main(String[] args) throws SQLException {
@@ -20,6 +15,7 @@ public class StockAnalytics {
         StockFundamentalsDAO stockFundamentalsDAO = new StockFundamentalsDAO();
         StockPriceHistoryDAO stockPriceHistoryDAO = new StockPriceHistoryDAO();
         MarketAnyalitcsService marketAnyalitcsService = new MarketAnyalitcsService(stockPriceHistoryDAO);
+        MarketAnyalitcsService marketAnyalitcsService1 = new MarketAnyalitcsService(lookupDAO);
 //        ArrayList<SectorVO> allSectors = marketAnyalitcsService.getAllSectorDetails();
 //        System.out.println(allSectors);
 ////
@@ -40,10 +36,32 @@ public class StockAnalytics {
 
 
         //A end to end flow to get a specific stock price history in a given time frame
-        ArrayList<StockPriceHistoryDTO> priceHistoryList = marketAnyalitcsService.getSpecificStockPriceHistory("TSLA", LocalDate.now(),LocalDate.now().minusMonths(4));
+        ArrayList<StockPriceHistoryDTO> priceHistoryList = marketAnyalitcsService.getSpecificStockPriceHistory("AAPL", LocalDate.now(),LocalDate.now().minusYears(5));
         System.out.println(priceHistoryList);
 
+        //get blueChip stocks and their count
+        //market-cap>=100B
+        //marketAnyalitcsService.getBlueChipStock();
+        //get stocks whose stock is b/w 100M and 10B
+        //marketAnyalitcsService.get100Band10B();
+        //for each sector we need stocks count
+        //health:150
+        //tech:137
+        //marketAnyalitcsService.numberStockInEachSector();
+        //not using to map
+        marketAnyalitcsService1.getSectorStockCount();
+        //for each subsector get totalMarketCap
+        marketAnyalitcsService1.getSubSectorsTotalMarketCap();
+        //calculate avg marketcap for each sector
+        marketAnyalitcsService1.getAvgMKCforEachSector();
+        //in sf get the count of stocks, whose current ratio is null
+        marketAnyalitcsService.getStocksWhoseCRisNull();
+    }
 
+    public static class AsgmtTSPH {
+        public static void main(String[] args) {
+            StockPriceHistoryDTO stockPriceHistoryDTO =new StockPriceHistoryDTO();
 
+        }
     }
 }

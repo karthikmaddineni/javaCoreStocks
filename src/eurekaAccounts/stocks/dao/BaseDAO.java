@@ -8,7 +8,7 @@ public class BaseDAO implements AutoCloseable {
     private static String jdbcUrl = "jdbc:postgresql://endeavourtech.ddns.net:50271/StocksDB";
     private static  String userName = "evr_sql_app";
     private static String password = "5LViU5pLkSjRHECec9NF4wRxxV";
-    protected Connection connection;
+    protected static Connection connection;
 
     public BaseDAO() throws SQLException {
         System.out.println("Trying to get the DB connection::");
