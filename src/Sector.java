@@ -1,10 +1,9 @@
 public class Sector {
     private int sectorId;
     private String sectorName;
-
+//empty like default consrtc.
     public Sector() {}
-
-
+    //constr. with two params
     public Sector(String sectorName, int sectorId) {
         this.sectorName = sectorName;
         this.sectorId = sectorId;
@@ -25,7 +24,7 @@ public class Sector {
     public void setSectorName(String sectorName) {
         this.sectorName = sectorName;
     }
-
+//toString to print the objects...
     @Override
     public String toString() {
         return "Sector{" +

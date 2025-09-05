@@ -1,12 +1,10 @@
 package eurekaAccounts.stocks.service;
 
+import eurekaAccounts.stocks.dao.Codetest;
 import eurekaAccounts.stocks.dao.LookupDAO;
 import eurekaAccounts.stocks.dao.StockFundamentalsDAO;
 import eurekaAccounts.stocks.dao.StockPriceHistoryDAO;
-import eurekaAccounts.stocks.vo.SectorVO;
-import eurekaAccounts.stocks.vo.Stock;
-import eurekaAccounts.stocks.vo.StockPriceHistoryDTO;
-import eurekaAccounts.stocks.vo.SubSectorVO;
+import eurekaAccounts.stocks.vo.*;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -20,16 +18,19 @@ public class MarketAnyalitcsService {
     private StockFundamentalsDAO stockFundamentalsDAO;
     private LookupDAO lookupDAO ;
     private StockPriceHistoryDAO stockPriceHistoryDAO;
-    public MarketAnyalitcsService(StockFundamentalsDAO stockFundamentalsDAO, LookupDAO lookupDAO, StockPriceHistoryDAO stockPriceHistoryDAO) {
+    private Codetest codetest;
+    public MarketAnyalitcsService(StockFundamentalsDAO stockFundamentalsDAO, LookupDAO lookupDAO, StockPriceHistoryDAO stockPriceHistoryDAO, Codetest codetest) {
         this.stockFundamentalsDAO = stockFundamentalsDAO;
         this.lookupDAO = lookupDAO;
         this.stockPriceHistoryDAO = stockPriceHistoryDAO;
+        this.codetest = codetest;
     }
-
+    public MarketAnyalitcsService(Codetest codetest) {
+        this.codetest = codetest;
+    }
     public MarketAnyalitcsService(StockFundamentalsDAO stockFundamentalsDAO) {
         this.stockFundamentalsDAO = stockFundamentalsDAO;
     }
-
     public MarketAnyalitcsService(StockPriceHistoryDAO stockPriceHistoryDAO) {
         this.stockPriceHistoryDAO = stockPriceHistoryDAO;
     }
@@ -39,9 +40,6 @@ public class MarketAnyalitcsService {
     }
 
 
-
-    public MarketAnyalitcsService() throws SQLException {
-    }
 
     public ArrayList<SectorVO> getAllSectorDetails() {
         ArrayList<SectorVO> allSectors = lookupDAO.getAllSectorDetails();
@@ -53,10 +51,10 @@ public class MarketAnyalitcsService {
         return allSubSectors;
     }
 
-//    public ArrayList<Stock> getAllStockFundamentals() throws SQLException {
-//        ArrayList<Stock> allStockFund = stockFundamentalsDAO.getAllStockFundamentals();
-//        return allStockFund;
-//    }
+    public ArrayList<Stock> getAllStockFundamentals() throws SQLException {
+        ArrayList<Stock> allStockFund = stockFundamentalsDAO.getAllStockFundamentals();
+        return allStockFund;
+    }
 
 //    public ArrayList<StockPriceHistoryDTO> getSpecificTickerSymbol(String ticker) throws SQLException {
 //        ArrayList<String> specific_ticker = lookupDAO.getSpecificTickerSymbol(ticker);
@@ -223,6 +221,25 @@ public class MarketAnyalitcsService {
         //System.out.println(nullStocks);
         System.out.println(findSFirst);
         System.out.println(findLFirst);
+    }
+
+    public ArrayList<CompanyLocation> getCompanyLocations() throws SQLException {
+        ArrayList<CompanyLocation> companyLocations = codetest.getCompanyLocations();
+        return companyLocations;
+    }
+
+    public void getMkcByState() throws SQLException {
+        ArrayList<Stock> stockFundamentals = getAllStockFundamentals();
+        ArrayList<CompanyLocation> companyLocationsList = getCompanyLocations();
+        Map<String,List<CompanyLocation>> tickerCpByState = companyLocationsList.stream()
+                .collect(Collectors.groupingBy(CompanyLocation::getState));
+
+        Map<String,Long> tickerAndMkc = stockFundamentals.stream()
+                .collect(Collectors.toMap(Stock::getTickerSymbol,Stock::getMarketCap));
+        //System.out.println(tickerAndMkc);
+        System.out.println(tickerCpByState);
+
+        
     }
 //    public ArrayList<StockPriceHistoryDAO> getGetSpecificTickerSHPastF(String ticker) {
 //        ArrayList<StockPriceHistoryDAO> specificTickerHistory = StockPriceHistoryDAO.getSpecificTickerSymbol(ticker);

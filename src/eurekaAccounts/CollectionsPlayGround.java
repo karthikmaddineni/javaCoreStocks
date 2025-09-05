@@ -2,13 +2,16 @@ package eurekaAccounts;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 
 public class CollectionsPlayGround {
     public static void main(String[] args) {
         //below is the creating an arraylist with String type
-        ArrayList<String> tickerList = new ArrayList<>();
+        ArrayList<String> tickerList = new ArrayList<>(
+                Arrays.asList("NVDA","GOOG")
+        );
         tickerList.add("MSFT");
         tickerList.add("TSLA");
         tickerList.add("NVDA");
@@ -29,7 +32,6 @@ public class CollectionsPlayGround {
         System.out.println("Is sample1 empty :"+sample1.isEmpty());
         sample1.add("IYLLY");
         sample1.add("INFY");
-
         tickerList.addAll(sample1);
 //        System.out.println("The addition of Sample1 to tickerList :"+tickerList);
         for(int i=0;i<tickerList.size();i++){

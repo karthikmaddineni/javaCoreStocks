@@ -3,7 +3,6 @@ import eurekaAccounts.stocks.vo.Stock;
 import eurekaAccounts.stocks.vo.SubSectorVO;
 import java.sql.*;
 import java.util.ArrayList;
-
 //java database connection
 public class JdbcExample {
     private static String jdbcUrl = "jdbc:postgresql://endeavourtech.ddns.net:50271/StocksDB";
@@ -11,7 +10,7 @@ public class JdbcExample {
     private static String password = "5LViU5pLkSjRHECec9NF4wRxxV";
     //we use the drivers to connect an database
     public static void main(String[] args) throws SQLException {
-        //here we are creating the instanec of the database
+        //here we are creating the instance of the database
         Connection connection = DriverManager.getConnection(jdbcUrl,userName,password);
         //query the database and get_sector_lookup data
         //getAllSectors(connection);

@@ -23,6 +23,7 @@ public class FirstProgram {
 //        System.out.println("sub value is " + sub(20, 100));
 //creating an object
         Stock firstStock = new Stock();
+        //and setting the values to it
         firstStock.setTickerSymbol("AAPL");
         firstStock.setMarketCap(400000000);
         firstStock.setCurrentRatio(34.00);
@@ -30,9 +31,11 @@ public class FirstProgram {
         firstStock.setSubsectorId(260);
 //      System.out.println("First eurekaAccounts.stocks.vo.Stock ticker is " + firstStock.getTickerSymbol());
 //      System.out.println("First eurekaAccounts.stocks.vo.Stock Object is " + firstStock);
-
+        //here creating objects and setting the values at same time
         Stock sampleStock = new Stock("3MCARE",456789,65.8,35,376);
         //pass by reference
+        //basically in java, evrything is passByvalue, everytime when we call some method with params, we always pass the
+        //copy of the value, not the referenc of the original, even for non-primitive, we always send the copy of the reference, so the objects referenec can be changed
         editMyStock(sampleStock);
         int one =20;
         int two =30;

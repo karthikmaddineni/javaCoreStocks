@@ -1,7 +1,5 @@
 package eurekaAccounts.stocks.vo;
-
 import eurekaAccounts.stocks.dao.StockPriceHistoryDAO;
-
 import java.math.BigDecimal;
 import java.sql.Date;
 import java.time.LocalDate;

@@ -1,4 +1,5 @@
 package eurekaAccounts.stocks;
+import eurekaAccounts.stocks.dao.Codetest;
 import eurekaAccounts.stocks.dao.LookupDAO;
 import eurekaAccounts.stocks.dao.StockFundamentalsDAO;
 import eurekaAccounts.stocks.dao.StockPriceHistoryDAO;
@@ -12,10 +13,11 @@ import java.util.ArrayList;
 public class StockAnalytics {
     public static void main(String[] args) throws SQLException {
         LookupDAO lookupDAO = new LookupDAO();
+        Codetest codetest = new Codetest();
         StockFundamentalsDAO stockFundamentalsDAO = new StockFundamentalsDAO();
         StockPriceHistoryDAO stockPriceHistoryDAO = new StockPriceHistoryDAO();
-        MarketAnyalitcsService marketAnyalitcsService = new MarketAnyalitcsService(stockPriceHistoryDAO);
-        MarketAnyalitcsService marketAnyalitcsService1 = new MarketAnyalitcsService(lookupDAO);
+        MarketAnyalitcsService marketAnyalitcsService = new MarketAnyalitcsService(new Codetest());
+//        MarketAnyalitcsService marketAnyalitcsService1 = new MarketAnyalitcsService(lookupDAO);
 //        ArrayList<SectorVO> allSectors = marketAnyalitcsService.getAllSectorDetails();
 //        System.out.println(allSectors);
 ////
@@ -49,11 +51,11 @@ public class StockAnalytics {
         //tech:137
         //marketAnyalitcsService.numberStockInEachSector();
         //not using to map
-        marketAnyalitcsService1.getSectorStockCount();
+        marketAnyalitcsService.getSectorStockCount();
         //for each subsector get totalMarketCap
-        marketAnyalitcsService1.getSubSectorsTotalMarketCap();
+        marketAnyalitcsService.getSubSectorsTotalMarketCap();
         //calculate avg marketcap for each sector
-        marketAnyalitcsService1.getAvgMKCforEachSector();
+        marketAnyalitcsService.getAvgMKCforEachSector();
         //in sf get the count of stocks, whose current ratio is null
         marketAnyalitcsService.getStocksWhoseCRisNull();
     }
@@ -61,7 +63,6 @@ public class StockAnalytics {
     public static class AsgmtTSPH {
         public static void main(String[] args) {
             StockPriceHistoryDTO stockPriceHistoryDTO =new StockPriceHistoryDTO();
-
         }
     }
 }
